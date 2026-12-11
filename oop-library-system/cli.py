@@ -14,39 +14,42 @@ while True:
 
     choice = input("Choose: ")
 
-    if choice == "1":
+    try:
+        if choice == "1":
 
-        book_id = input("Book ID: ")
-        title = input("Title: ")
-        author = input("Author: ")
+            book_id = input("Book ID: ")
+            title = input("Title: ")
+            author = input("Author: ")
 
-        library.add_book(book_id, title, author)
-        print("Book added")
+            library.add_book(book_id, title, author)
+            print("Book added")
 
-    elif choice == "2":
+        elif choice == "2":
 
-        member_id = input("Member ID: ")
-        name = input("Name: ")
+            member_id = input("Member ID: ")
+            name = input("Name: ")
 
-        library.add_member(member_id, name)
-        print("Member added")
+            library.add_member(member_id, name)
+            print("Member added")
 
-    elif choice == "3":
+        elif choice == "3":
 
-        member_id = input("Member ID: ")
-        book_id = input("Book ID: ")
+            member_id = input("Member ID: ")
+            book_id = input("Book ID: ")
 
-        library.borrow_book(member_id, book_id, date.today())
-        print("Book borrowed")
+            library.borrow_book(member_id, book_id, date.today())
+            print("Book borrowed")
 
-    elif choice == "4":
+        elif choice == "4":
 
-        member_id = input("Member ID: ")
-        book_id = input("Book ID: ")
+            member_id = input("Member ID: ")
+            book_id = input("Book ID: ")
 
-        fine = library.return_book(member_id, book_id, date.today())
-        print("Book returned")
-        print("Fine:", fine)
+            fine = library.return_book(member_id, book_id, date.today())
+            print("Book returned")
+            print("Fine:", fine)
 
-    elif choice == "5":
-        break
+        elif choice == "5":
+            break
+    except (ValueError, KeyError) as error:
+        print("Error:", error.args[0])
